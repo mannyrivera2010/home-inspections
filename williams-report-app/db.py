@@ -14,6 +14,9 @@ import seed_data
 # Default store location; overridable (e.g. tests point this at a temp file).
 DEFAULT_DB_PATH = os.path.join(os.path.dirname(__file__), "data", "reports.json")
 
+VALID_SEVERITIES = {"hazard", "defect", "monitor", "info", "pass"}
+EDITABLE_FIELDS = ("title", "location", "severity", "narrative", "recommendation")
+
 _db = None
 _db_path = None
 
@@ -95,3 +98,55 @@ def _severity_counts(report):
             sev = finding["severity"]
             counts[sev] = counts.get(sev, 0) + 1
     return counts
+
+
+def _save(report):
+    reports_table().update(report, Query().reportNo == report["reportNo"])
+
+
+def find_finding(report_no, uid):
+    """Return (report, finding) for the finding, or None if not found."""
+    report = get_report(report_no)
+    if report is None:
+        return None
+    for system in report["systems"]:
+        for finding in system["findings"]:
+            if finding["uid"] == uid:
+                return report, finding
+    return None
+
+
+def update_finding(report_no, uid, fields):
+    """Apply ``fields`` to the matching finding and persist; return it or None."""
+    found = find_finding(report_no, uid)
+    if found is None:
+        return None
+    report, finding = found
+    finding.update(fields)
+    _save(report)
+    return finding
+
+
+def add_photo(report_no, uid, photo):
+    found = find_finding(report_no, uid)
+    if found is None:
+        return None
+    report, finding = found
+    finding.setdefault("photos", []).append(photo)
+    _save(report)
+    return photo
+
+
+def remove_photo(report_no, uid, photo_id):
+    """Remove a photo by id; return the removed record (for file cleanup) or None."""
+    found = find_finding(report_no, uid)
+    if found is None:
+        return None
+    report, finding = found
+    photos = finding.get("photos", [])
+    match = next((p for p in photos if p["id"] == photo_id), None)
+    if match is None:
+        return None
+    finding["photos"] = [p for p in photos if p["id"] != photo_id]
+    _save(report)
+    return match
