@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Williams Standard — Inspection Reports</title>
+<link rel="icon" href="/static/assets/logo-mark.svg">
+<link rel="stylesheet" href="/static/colors_and_type.css">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); font-family: var(--font-sans); color: var(--ink-900); }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 56px 32px 96px; }
+  .masthead { display: flex; align-items: center; gap: 14px; padding-bottom: 22px; border-bottom: 1px solid var(--line); }
+  .eyebrow { font-weight: 600; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--brass-600); }
+  .grid { display: flex; flex-direction: column; gap: 14px; margin-top: 32px; }
+  .card { display: flex; align-items: center; justify-content: space-between; gap: 20px; text-decoration: none; color: inherit;
+          background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md); box-shadow: var(--shadow-sm);
+          padding: 20px 22px; transition: box-shadow var(--dur-base) var(--ease-standard), transform var(--dur-base) var(--ease-standard); }
+  .card:hover { box-shadow: var(--shadow-md); transform: translateY(-1px); }
+  .card .addr { font-family: var(--font-serif); font-weight: 600; font-size: var(--text-xl); color: var(--ink-900); }
+  .card .meta { margin-top: 4px; color: var(--fg2); font-size: var(--text-sm); }
+  .mono { font-family: var(--font-mono); color: var(--ink-700); }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+  .chip { font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: var(--radius-pill); border: 1px solid; white-space: nowrap; }
+  .chip.hazard, .chip.defect { color: #8e2a20; background: var(--defect-bg); border-color: var(--defect-border); }
+  .chip.monitor { color: #8a5e10; background: var(--caution-bg); border-color: var(--caution-border); }
+  .chip.info { color: #235167; background: var(--info-bg); border-color: var(--info-border); }
+  .right { text-align: right; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="masthead">
+    <img src="/static/assets/logo-mark.svg" width="44" height="44" alt="" style="border-radius:8px">
+    <div>
+      <div class="eyebrow">Certified property inspection</div>
+      <div style="font-family:var(--font-serif);font-weight:600;font-size:var(--text-2xl);line-height:1.1">The Williams Standard</div>
+    </div>
+  </div>
+
+  <p class="lead" style="margin-top:24px">Published inspection reports</p>
+
+  <div class="grid">
+    {% for r in reports %}
+    <a class="card" href="/reports/{{ r.reportNo }}">
+      <div>
+        <div class="addr">{{ r.address }}</div>
+        <div class="meta">{{ r.city }} · <span class="mono">{{ r.reportNo }}</span> · {{ r.date }} · {{ r.inspector }}</div>
+      </div>
+      <div class="right">
+        <div class="chips">
+          {% if r.counts.hazard %}<span class="chip hazard">{{ r.counts.hazard }} Safety</span>{% endif %}
+          {% if r.counts.defect %}<span class="chip defect">{{ r.counts.defect }} Defect</span>{% endif %}
+          {% if r.counts.monitor %}<span class="chip monitor">{{ r.counts.monitor }} Monitor</span>{% endif %}
+          {% if r.counts.info %}<span class="chip info">{{ r.counts.info }} Info</span>{% endif %}
+        </div>
+        <div class="meta" style="margin-top:8px"><span class="mono">{{ r.findingsTotal }}</span> findings</div>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+</div>
+</body>
+</html>

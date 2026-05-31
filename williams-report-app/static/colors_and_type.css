@@ -1,0 +1,209 @@
+/* ============================================================
+   THE WILLIAMS STANDARD — Design Tokens
+   colors_and_type.css
+   Premium residential & commercial property inspection brand.
+   Motif: the certified seal / hallmark. Ink + brass on warm paper.
+   ============================================================ */
+
+/* ---- Webfonts (Google Fonts substitutes — see README) ---- */
+@import url('https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+:root {
+  /* ========== COLOR — Brand ========== */
+  /* Ink (navy) — primary brand, text, authoritative surfaces */
+  --ink-900: #0B1F2D;   /* near-black navy — display text */
+  --ink-800: #102A3C;   /* BRAND PRIMARY */
+  --ink-700: #1A3C53;
+  --ink-600: #27516C;
+  --ink-500: #3D6A87;
+  --ink-400: #6E90A6;
+  --ink-200: #BFD0DB;
+  --ink-100: #E2EAF0;
+
+  /* Brass (gold) — the "standard" accent: seals, rules, emphasis */
+  --brass-700: #7C5E22;
+  --brass-600: #93702C;
+  --brass-500: #A8803A;  /* BRASS PRIMARY */
+  --brass-400: #C49A4A;
+  --brass-300: #D9BC7E;
+  --brass-200: #ECDBB4;
+  --brass-100: #F6ECD6;
+
+  /* ========== COLOR — Paper neutrals (warm) ========== */
+  --paper:     #F7F3EC;  /* app / page background */
+  --paper-2:   #EFE9DE;  /* sunken / alt background */
+  --surface:   #FFFFFF;  /* cards, sheets */
+  --line:      #E3DCCD;  /* hairline borders, dividers */
+  --line-2:    #D3C9B5;  /* stronger divider */
+  --stone-600: #6E6655;  /* secondary text on paper */
+  --stone-500: #8A8170;  /* tertiary / captions */
+  --stone-400: #B0A793;  /* disabled / faint */
+
+  /* ========== COLOR — Semantic (inspection status) ========== */
+  --pass:        #2E7D52;  /* satisfactory / safe */
+  --pass-bg:     #E6F1EA;
+  --pass-border: #BCD9C7;
+  --defect:        #B23B2E;  /* defect / safety hazard */
+  --defect-bg:     #FBEAE7;
+  --defect-border: #EDC4BD;
+  --caution:        #C68A1E;  /* monitor / maintenance */
+  --caution-bg:     #FBF1DC;
+  --caution-border: #ECD6A6;
+  --info:        #2F6E8F;  /* informational / note */
+  --info-bg:     #E5EFF4;
+  --info-border: #BDD6E1;
+
+  /* Foreground roles */
+  --fg1: var(--ink-900);   /* primary text */
+  --fg2: var(--stone-600); /* secondary text */
+  --fg3: var(--stone-500); /* tertiary text */
+  --fg-on-ink:   #F4F1EA;  /* text on ink surfaces */
+  --fg-on-brass: #1E1405;  /* text on brass surfaces */
+
+  /* ========== TYPE — Families ========== */
+  --font-serif: 'Spectral', Georgia, 'Times New Roman', serif;      /* display & headlines */
+  --font-sans:  'Hanken Grotesk', system-ui, -apple-system, sans-serif; /* UI & body */
+  --font-mono:  'IBM Plex Mono', 'SF Mono', ui-monospace, monospace;    /* measurements, codes */
+
+  /* ========== TYPE — Scale (1.25 major-third, 16px base) ========== */
+  --text-xs:   12px;
+  --text-sm:   14px;
+  --text-base: 16px;
+  --text-md:   18px;
+  --text-lg:   20px;
+  --text-xl:   25px;
+  --text-2xl:  31px;
+  --text-3xl:  39px;
+  --text-4xl:  49px;
+  --text-5xl:  61px;
+  --text-6xl:  76px;
+
+  --leading-tight: 1.12;
+  --leading-snug:  1.28;
+  --leading-body:  1.6;
+
+  --tracking-tight: -0.01em;
+  --tracking-normal: 0;
+  --tracking-wide:  0.04em;
+  --tracking-caps:  0.18em;  /* spaced small-caps labels */
+
+  /* ========== SPACING (4px base) ========== */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+
+  /* ========== RADII (restrained / engraved) ========== */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-pill: 999px;
+
+  /* ========== SHADOWS (soft paper lift, low spread) ========== */
+  --shadow-xs: 0 1px 2px rgba(11, 31, 45, 0.06);
+  --shadow-sm: 0 1px 3px rgba(11, 31, 45, 0.08), 0 1px 2px rgba(11, 31, 45, 0.04);
+  --shadow-md: 0 4px 12px rgba(11, 31, 45, 0.08), 0 2px 4px rgba(11, 31, 45, 0.04);
+  --shadow-lg: 0 12px 32px rgba(11, 31, 45, 0.12), 0 4px 8px rgba(11, 31, 45, 0.05);
+  --ring-brass: 0 0 0 3px rgba(168, 128, 58, 0.28); /* focus ring */
+
+  /* ========== MOTION ========== */
+  --ease-standard: cubic-bezier(0.2, 0.0, 0.0, 1.0);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 130ms;
+  --dur-base: 200ms;
+  --dur-slow: 320ms;
+}
+
+/* ============================================================
+   SEMANTIC ELEMENT STYLES
+   Apply .tws or use within a .tws scope.
+   ============================================================ */
+.tws {
+  color: var(--fg1);
+  background: var(--paper);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.tws h1, .h1 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: var(--text-5xl);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
+  color: var(--ink-900);
+  margin: 0;
+}
+.tws h2, .h2 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: var(--text-3xl);
+  line-height: var(--leading-snug);
+  letter-spacing: var(--tracking-tight);
+  color: var(--ink-900);
+  margin: 0;
+}
+.tws h3, .h3 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: var(--text-xl);
+  line-height: var(--leading-snug);
+  color: var(--ink-800);
+  margin: 0;
+}
+.tws h4, .h4 {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: var(--text-md);
+  line-height: var(--leading-snug);
+  color: var(--ink-800);
+  margin: 0;
+}
+.tws p, .p {
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
+  color: var(--fg2);
+  margin: 0;
+  text-wrap: pretty;
+}
+.lead {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-style: italic;
+  font-size: var(--text-lg);
+  line-height: var(--leading-snug);
+  color: var(--stone-600);
+}
+
+/* Spaced small-caps label — the "certified document" voice */
+.eyebrow, .label-caps {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  color: var(--brass-600);
+}
+
+/* Monospace data / measurements / report codes */
+.mono, code, .data {
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+  letter-spacing: 0.01em;
+  color: var(--ink-700);
+}
+
+a { color: var(--ink-700); text-decoration-color: var(--brass-400); text-underline-offset: 2px; }
