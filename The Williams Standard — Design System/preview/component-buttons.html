@@ -1,0 +1,23 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body{margin:0;background:var(--surface);font-family:var(--font-sans);padding:26px 28px;display:flex;flex-direction:column;gap:18px}
+  .row{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+  .btn{font-family:var(--font-sans);font-weight:600;font-size:15px;border-radius:var(--radius-md);padding:11px 20px;border:1px solid transparent;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:all var(--dur-base) var(--ease-standard)}
+  .primary{background:var(--ink-800);color:var(--fg-on-ink)}
+  .primary:hover{background:var(--ink-900)}
+  .secondary{background:transparent;color:var(--ink-800);border-color:var(--line-2)}
+  .secondary:hover{background:var(--paper-2)}
+  .brass{background:var(--brass-500);color:var(--fg-on-brass)}
+  .brass:hover{background:var(--brass-600)}
+  .ghost{background:transparent;color:var(--ink-700)}
+  .ghost:hover{background:var(--paper-2)}
+  .lnk{color:var(--ink-700);font-weight:600;font-size:15px;text-decoration:underline;text-decoration-color:var(--brass-400);text-underline-offset:3px}
+  .cap{font-family:var(--font-mono);font-size:10.5px;color:var(--stone-500);width:78px}
+  .grp{display:flex;align-items:center;gap:16px}
+</style></head>
+<body>
+  <div class="grp"><span class="cap">primary</span><div class="row"><button class="btn primary">Schedule an inspection</button><button class="btn brass">Get certified</button></div></div>
+  <div class="grp"><span class="cap">secondary</span><div class="row"><button class="btn secondary">View sample report</button><button class="btn ghost">Learn more</button><a class="lnk" href="#">See pricing</a></div></div>
+  <div class="grp"><span class="cap">disabled</span><div class="row"><button class="btn primary" style="opacity:.4;cursor:not-allowed">Schedule an inspection</button></div></div>
+</body></html>

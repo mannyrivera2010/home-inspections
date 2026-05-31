@@ -1,0 +1,36 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body{margin:0;background:var(--surface);font-family:var(--font-sans);padding:26px 28px;display:flex;flex-direction:column;gap:18px}
+  .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .badge{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;padding:5px 12px 5px 10px;border-radius:var(--radius-pill);border:1px solid}
+  .dot{width:8px;height:8px;border-radius:50%}
+  .pass{background:var(--pass-bg);color:#1d5e3b;border-color:var(--pass-border)}
+  .pass .dot{background:var(--pass)}
+  .mon{background:var(--caution-bg);color:#8a5e10;border-color:var(--caution-border)}
+  .mon .dot{background:var(--caution)}
+  .def{background:var(--defect-bg);color:#8e2a20;border-color:var(--defect-border)}
+  .def .dot{background:var(--defect)}
+  .info{background:var(--info-bg);color:#235167;border-color:var(--info-border)}
+  .info .dot{background:var(--info)}
+  .tag{font-family:var(--font-mono);font-size:11px;color:var(--ink-700);background:var(--paper-2);border:1px solid var(--line);border-radius:var(--radius-sm);padding:4px 9px}
+  .cap{font-family:var(--font-mono);font-size:10.5px;color:var(--stone-500);display:block;margin-bottom:10px}
+</style></head>
+<body>
+  <div>
+    <span class="cap">Finding status</span>
+    <div class="row">
+      <span class="badge pass"><span class="dot"></span>Satisfactory</span>
+      <span class="badge mon"><span class="dot"></span>Monitor</span>
+      <span class="badge def"><span class="dot"></span>Defect</span>
+      <span class="badge def"><span class="dot"></span>Safety hazard</span>
+      <span class="badge info"><span class="dot"></span>Note</span>
+    </div>
+  </div>
+  <div>
+    <span class="cap">System tags · mono</span>
+    <div class="row">
+      <span class="tag">ROOF</span><span class="tag">STRUCTURE</span><span class="tag">ELECTRICAL</span><span class="tag">PLUMBING</span><span class="tag">HVAC</span><span class="tag">EXTERIOR</span>
+    </div>
+  </div>
+</body></html>

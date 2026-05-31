@@ -1,0 +1,20 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body{margin:0;background:var(--surface);font-family:var(--font-sans);padding:24px 28px}
+  h4{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--brass-600);margin:0 0 18px;font-weight:600}
+  .row{display:flex;gap:20px;align-items:flex-end}
+  .t{display:flex;flex-direction:column;align-items:center;gap:8px}
+  .box{width:88px;height:64px;background:var(--ink-100);border:1.5px solid var(--ink-600);border-bottom:none}
+  .cap{font-family:var(--font-mono);font-size:10.5px;color:var(--stone-600)}
+</style></head>
+<body>
+  <h4>Corner radii · restrained / engraved</h4>
+  <div class="row">
+    <div class="t"><div class="box" style="border-top-left-radius:4px;border-top-right-radius:4px"></div><span class="cap">sm · 4</span></div>
+    <div class="t"><div class="box" style="border-top-left-radius:8px;border-top-right-radius:8px"></div><span class="cap">md · 8 ★</span></div>
+    <div class="t"><div class="box" style="border-top-left-radius:12px;border-top-right-radius:12px"></div><span class="cap">lg · 12</span></div>
+    <div class="t"><div class="box" style="border-top-left-radius:16px;border-top-right-radius:16px"></div><span class="cap">xl · 16</span></div>
+    <div class="t"><div class="box" style="border-top-left-radius:999px;border-top-right-radius:999px"></div><span class="cap">pill</span></div>
+  </div>
+</body></html>
