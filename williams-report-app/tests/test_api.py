@@ -1,6 +1,13 @@
 """API + page-route tests for the report viewer."""
 
 
+def test_seed_photos_are_lists(client):
+    report = client.get("/api/reports/TWS-2261").get_json()
+    for system in report["systems"]:
+        for finding in system["findings"]:
+            assert isinstance(finding["photos"], list)
+
+
 def test_list_reports_returns_seeded(client):
     resp = client.get("/api/reports")
     assert resp.status_code == 200
